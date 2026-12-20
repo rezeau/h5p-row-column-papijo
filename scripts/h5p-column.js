@@ -1,7 +1,7 @@
-H5P.RowColumn = (function (EventDispatcher) {
+H5P.RowColumnPapiJo = (function (EventDispatcher) {
 
   /**
-   * RowColumn Constructor
+   * RowColumnPapiJo Constructor
    *
    * @class
    * @param {Object} params Describes task behavior
@@ -9,7 +9,7 @@ H5P.RowColumn = (function (EventDispatcher) {
    * @param {Object} data User specific data to adapt behavior
    */
   function Column(params, id, data) {
-    /** @alias H5P.RowColumn# */
+    /** @alias H5P.RowColumnPapiJo# */
     var self = this;
 
     // We support events by extending this class
@@ -120,7 +120,8 @@ H5P.RowColumn = (function (EventDispatcher) {
           continue;
         }
 
-        addRunnable(content, grabContentData(i));
+        // Saved states use compact instance indexes, excluding skipped entries.
+        addRunnable(content, grabContentData(instances.length));
       }
     };
 
@@ -147,7 +148,7 @@ H5P.RowColumn = (function (EventDispatcher) {
 
 
       // Add to DOM
-      $container.addClass('h5p-column').html('').append(wrapper);
+      $container.addClass('h5p-column h5p-row-column-papijo').html('').append(wrapper);
     };
 
     /**

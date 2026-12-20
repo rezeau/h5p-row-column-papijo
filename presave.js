@@ -1,32 +1,32 @@
 var H5PPresave = H5PPresave || {};
 
 /**
- * Resolve the presave logic for the content type Column
+ * Resolve the presave logic for the content type RowColumnPapiJo
  *
  * @param {object} content
  * @param finished
  * @constructor
  */
-H5PPresave['H5P.RowColumn'] = function (content, finished) {
-  console.debug('H5P.RowColumn presave running');
+H5PPresave['H5P.RowColumnPapiJo'] = function (content, finished) {
+  console.debug('H5P.RowColumnPapiJo presave running');
   var presave = H5PEditor.Presave;
   if (isContentInvalid()) {
     throw new presave.exceptions.InvalidContentSemanticsException('Invalid Column Error');
   }
 
   var score = content.content
-    .map(function (content) {
-      return content.content;
-    })
+    // RowColumn entries already contain the child library and its params.
     .filter(function (action) {
-      return action.hasOwnProperty('library') && action.hasOwnProperty('params');
+      return action && typeof action === 'object' &&
+        typeof action.library === 'string' && action.library.trim() !== '' &&
+        action.params && typeof action.params === 'object' && !Array.isArray(action.params);
     })
     .map(function (action) {
       return (new presave).process(action.library, action.params).maxScore;
     })
     .reduce(function (currentScore, scoreToAdd) {
       if (presave.isInt(scoreToAdd)) {
-        currentScore += scoreToAdd;
+        currentScore += Number(scoreToAdd);
       }
       return currentScore;
     }, 0);
@@ -40,6 +40,6 @@ H5PPresave['H5P.RowColumn'] = function (content, finished) {
    * @return {boolean}
    */
   function isContentInvalid() {
-    return !presave.checkNestedRequirements(content, 'content.content') || !Array.isArray(content.content);
+    return !content || !Array.isArray(content.content);
   }
 };

@@ -1,7 +1,7 @@
 {
   "semantics": [
     {
-      "label": "Liste des contenus empilés",
+      "label": "Liste des contenus de la colonne",
       "entity": "contenu",
       "field": {
         "fields": [
